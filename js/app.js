@@ -15,6 +15,14 @@
     commentarySection: document.getElementById('commentarySection'),
     commentaryToggle: document.getElementById('commentaryToggle'),
     commentaryText: document.getElementById('commentaryText'),
+    audioPlayer: document.getElementById('audioPlayer'),
+    audioPlayBtn: document.getElementById('audioPlayBtn'),
+    audioIconPlay: document.querySelector('#audioPlayBtn .icon-play'),
+    audioIconPause: document.querySelector('#audioPlayBtn .icon-pause'),
+    audioScrub: document.getElementById('audioScrub'),
+    audioScrubFill: document.getElementById('audioScrubFill'),
+    audioTime: document.getElementById('audioTime'),
+    audioEl: document.getElementById('audioEl'),
     prevBtn: document.getElementById('prevBtn'),
     nextBtn: document.getElementById('nextBtn'),
     progress: document.getElementById('progress'),
@@ -113,6 +121,59 @@
     body.hidden = isOpen;
   }
 
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function setPlayIcon(isPlaying) {
+    // SVG elements don't reliably reflect the .hidden IDL property to the
+    // content attribute in all engines, so toggle the attribute directly.
+    el.audioIconPlay.toggleAttribute('hidden', isPlaying);
+    el.audioIconPause.toggleAttribute('hidden', !isPlaying);
+  }
+
+  function loadAudio(chapter, verse) {
+    el.audioEl.pause();
+    el.audioEl.src = `data/audio/${chapter}/${verse}.mp3`;
+    el.audioEl.currentTime = 0;
+    setPlayIcon(false);
+    el.audioScrubFill.style.width = '0%';
+    el.audioTime.textContent = '0:00';
+    el.audioPlayer.hidden = false;
+  }
+
+  function toggleAudioPlay() {
+    if (el.audioEl.paused) {
+      el.audioEl.play().catch(() => {});
+    } else {
+      el.audioEl.pause();
+    }
+  }
+
+  el.audioEl.addEventListener('play', () => setPlayIcon(true));
+  el.audioEl.addEventListener('pause', () => setPlayIcon(false));
+  el.audioEl.addEventListener('ended', () => setPlayIcon(false));
+  el.audioEl.addEventListener('timeupdate', () => {
+    const { currentTime, duration } = el.audioEl;
+    if (duration) {
+      el.audioScrubFill.style.width = `${(currentTime / duration) * 100}%`;
+      el.audioTime.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+    } else {
+      el.audioTime.textContent = formatTime(currentTime);
+    }
+  });
+
+  el.audioScrub.addEventListener('click', e => {
+    const duration = el.audioEl.duration;
+    if (!duration) return;
+    const rect = el.audioScrub.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    el.audioEl.currentTime = ratio * duration;
+  });
+
   async function render() {
     await ensureChaptersIndex();
     const chapterData = await ensureChapter(state.chapter);
@@ -131,6 +192,7 @@
       el.translation.textContent = currentTranslation(verseObj);
       el.langBtn.textContent = state.lang === 'hindi' ? 'हिं' : 'EN';
       renderExtras(verseObj);
+      loadAudio(state.chapter, state.verse);
 
       const totalVerses = state.chapters.reduce((sum, c) => sum + c.verse_count, 0);
       const versesBefore = state.chapters
@@ -271,6 +333,7 @@
   el.langBtn.addEventListener('click', toggleLang);
   el.wordMeaningsToggle.addEventListener('click', () => toggleExtra(el.wordMeaningsSection, el.wordMeaningsList));
   el.commentaryToggle.addEventListener('click', () => toggleExtra(el.commentarySection, el.commentaryText));
+  el.audioPlayBtn.addEventListener('click', toggleAudioPlay);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') goNext();

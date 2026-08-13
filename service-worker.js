@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gita-verses-v2';
+const CACHE_NAME = 'gita-verses-v3';
 
 const CORE_ASSETS = [
   './',
@@ -32,6 +32,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Audio is large and streamed with byte-range requests (iOS Safari seeking).
+  // The Cache API can't store 206 Partial Content responses, so let the
+  // browser handle these natively rather than intercepting them.
+  if (new URL(event.request.url).pathname.includes('/data/audio/')) return;
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
