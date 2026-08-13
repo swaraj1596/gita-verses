@@ -11,7 +11,7 @@ It's a PWA (Progressive Web App), not a native App Store app: no Xcode or Apple 
 3. Tap **Add to Home Screen**, then **Add**.
 4. Open it from your home screen — it launches full-screen with its own icon, and works offline after the first load.
 
-Swipe left/right (or tap the arrow buttons) to move between verses. Tap the menu icon to jump to any chapter/verse. Tap **EN**/**हिं** to switch translation language.
+Swipe left/right (or tap the arrow buttons) to move between verses. Tap the menu icon to jump to any chapter/verse. Tap **EN**/**हिं** to switch translation language. Tap **Word Meanings** or **Commentary** below a verse to expand Swami Sivananda's word-by-word gloss and commentary, where available.
 
 ## Deploying
 
@@ -29,3 +29,5 @@ python3 -m http.server 8080
 ## Data source
 
 Verse text (Sanskrit, transliteration, English and Hindi translations) is from the [`divine-books`](https://www.npmjs.com/package/divine-books) npm package (MIT licensed), normalized into `data/chapter-*.json`.
+
+Word meanings and commentary (Swami Sivananda) are from [`vedicscriptures/vedicscriptures.github.io`](https://github.com/vedicscriptures/vedicscriptures.github.io) (MIT licensed), parsed from its per-verse `siva.ec` field into structured `word_meanings` and `commentary` fields. Not every verse has a Sivananda commentary in the source data; those sections are hidden where absent.

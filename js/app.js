@@ -9,6 +9,12 @@
     transliteration: document.getElementById('transliterationText'),
     translation: document.getElementById('translationText'),
     verseCard: document.getElementById('verseCard'),
+    wordMeaningsSection: document.getElementById('wordMeaningsSection'),
+    wordMeaningsToggle: document.getElementById('wordMeaningsToggle'),
+    wordMeaningsList: document.getElementById('wordMeaningsList'),
+    commentarySection: document.getElementById('commentarySection'),
+    commentaryToggle: document.getElementById('commentaryToggle'),
+    commentaryText: document.getElementById('commentaryText'),
     prevBtn: document.getElementById('prevBtn'),
     nextBtn: document.getElementById('nextBtn'),
     progress: document.getElementById('progress'),
@@ -67,6 +73,46 @@
     return state.lang === 'hindi' ? verseObj.hindi : verseObj.english;
   }
 
+  function collapseExtra(section, body) {
+    section.querySelector('.extra-toggle').setAttribute('aria-expanded', 'false');
+    body.hidden = true;
+  }
+
+  function renderExtras(verseObj) {
+    const wm = verseObj.word_meanings || [];
+    if (wm.length) {
+      el.wordMeaningsList.innerHTML = wm.map(({ word, meaning }) =>
+        `<dt>${escapeHTML(word)}</dt><dd>${escapeHTML(meaning)}</dd>`
+      ).join('');
+      el.wordMeaningsSection.hidden = false;
+    } else {
+      el.wordMeaningsSection.hidden = true;
+    }
+    collapseExtra(el.wordMeaningsSection, el.wordMeaningsList);
+
+    const commentary = verseObj.commentary || '';
+    if (commentary) {
+      el.commentaryText.textContent = commentary;
+      el.commentarySection.hidden = false;
+    } else {
+      el.commentarySection.hidden = true;
+    }
+    collapseExtra(el.commentarySection, el.commentaryText);
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+  }
+
+  function toggleExtra(section, body) {
+    const btn = section.querySelector('.extra-toggle');
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    body.hidden = isOpen;
+  }
+
   async function render() {
     await ensureChaptersIndex();
     const chapterData = await ensureChapter(state.chapter);
@@ -84,6 +130,7 @@
       el.transliteration.textContent = verseObj.transliteration;
       el.translation.textContent = currentTranslation(verseObj);
       el.langBtn.textContent = state.lang === 'hindi' ? 'हिं' : 'EN';
+      renderExtras(verseObj);
 
       const totalVerses = state.chapters.reduce((sum, c) => sum + c.verse_count, 0);
       const versesBefore = state.chapters
@@ -222,6 +269,8 @@
     if (e.target === el.pickerOverlay) closePicker();
   });
   el.langBtn.addEventListener('click', toggleLang);
+  el.wordMeaningsToggle.addEventListener('click', () => toggleExtra(el.wordMeaningsSection, el.wordMeaningsList));
+  el.commentaryToggle.addEventListener('click', () => toggleExtra(el.commentarySection, el.commentaryText));
 
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') goNext();

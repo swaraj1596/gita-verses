@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gita-verses-v1';
+const CACHE_NAME = 'gita-verses-v2';
 
 const CORE_ASSETS = [
   './',

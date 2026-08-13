@@ -149,6 +149,75 @@ body {
   border-top: 1px solid var(--border);
 }
 
+/* ---- Word meanings / commentary ---- */
+.extra-section {
+  margin-top: 14px;
+}
+
+.extra-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 10px 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+.extra-toggle .chev {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.extra-toggle[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+.word-meanings {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  row-gap: 8px;
+  margin: 4px 0 4px;
+  padding: 12px 14px;
+  background: var(--accent-glow);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.word-meanings dt {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--saffron);
+  white-space: nowrap;
+}
+
+.word-meanings dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.commentary-text {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text);
+  margin: 4px 0 4px;
+  padding: 12px 14px;
+  background: var(--accent-glow);
+  border-radius: 12px;
+}
+
+.word-meanings[hidden],
+.commentary-text[hidden] {
+  display: none;
+}
+
 /* ---- Bottom nav ---- */
 .navbar {
   display: flex;
