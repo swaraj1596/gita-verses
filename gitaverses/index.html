@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Gita Verses</title>
+<meta name="description" content="Read the Bhagavad Gita, one verse at a time — Sanskrit, transliteration, English and Hindi.">
+
+<meta name="theme-color" content="#D9480F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gita Verses">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Browse chapters">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="title-block">
+      <div class="chapter-name" id="chapterName">Loading…</div>
+      <div class="verse-loc" id="verseLoc">&nbsp;</div>
+    </div>
+    <button id="langBtn" class="icon-btn lang-btn" aria-label="Toggle language">EN</button>
+  </header>
+
+  <main class="verse-area" id="verseArea">
+    <div class="verse-card" id="verseCard">
+      <p class="sanskrit" id="sanskritText"></p>
+      <p class="transliteration" id="transliterationText"></p>
+      <p class="translation" id="translationText"></p>
+    </div>
+  </main>
+
+  <footer class="navbar">
+    <button id="prevBtn" class="nav-btn" aria-label="Previous verse">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="progress" id="progress"></div>
+    <button id="nextBtn" class="nav-btn" aria-label="Next verse">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </footer>
+
+</div>
+
+<div class="picker-overlay" id="pickerOverlay">
+  <div class="picker-sheet">
+    <div class="picker-header">
+      <h2>Chapters</h2>
+      <button id="closePickerBtn" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="picker-body" id="pickerBody"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
